@@ -77,6 +77,9 @@ async function saved(page: Page, ...path: string[]): Promise<Buffer> {
 }
 
 test("draws one of the examples", async ({ page }) => {
+  // The list moves once the page knows what the browser can do.
+  const able = await page.evaluate(() => "showDirectoryPicker" in window);
+  await expect(page.getByRole("note")).toHaveCount(able ? 0 : 1);
   await page.locator("summary", { hasText: "Beispiele" }).click();
   await page.locator("details li button").first().click();
   await expect(notes(page).first()).toBeVisible();
