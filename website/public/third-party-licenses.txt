@@ -2122,7 +2122,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 react - MIT - https://github.com/react/react.git
 react-dom - MIT - https://github.com/react/react.git
-scheduler - MIT - https://github.com/facebook/react.git
+scheduler - MIT - https://github.com/react/react.git
 
 MIT License
 
