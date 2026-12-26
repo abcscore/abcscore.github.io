@@ -1,0 +1,47 @@
+name: Fehler melden / Bug report
+description: Etwas funktioniert nicht / Something does not work
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: Was ist passiert? / What happened?
+      description: >-
+        Was hast du gemacht, was ist passiert, und was hättest du erwartet?
+        What did you do, what happened, and what did you expect?
+    validations:
+      required: true
+  - type: dropdown
+    id: program
+    attributes:
+      label: Wo läuft ABCScore? / Where does ABCScore run?
+      options:
+        - Chrome
+        - Edge
+        - Firefox
+        - Safari
+        - Windows-Programm / Windows program
+        - Andere / Other
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: >-
+        Steht im Menü unter Hilfe - Über ABCScore.
+        See the menu Help - About ABCScore.
+      placeholder: 0.1.0 (Git SHA ...)
+  - type: textarea
+    id: abc
+    attributes:
+      label: ABC-Text / ABC text
+      description: >-
+        Falls es an einem bestimmten Stück liegt: sein Text. Er ist hier
+        öffentlich. If a certain tune is the problem: its text. It will be
+        public.
+      render: text
+  - type: textarea
+    id: more
+    attributes:
+      label: Bildschirmfotos und Weiteres / Screenshots and more

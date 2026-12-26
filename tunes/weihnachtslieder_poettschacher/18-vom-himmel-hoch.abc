@@ -1,0 +1,46 @@
+X:18
+T:Vom Himmel hoch
+C:Arr.: Markus Pöttschacher
+S:Notenfreude Weihnachtslieder, Eigenverlag M. Pöttschacher, www.notenfreude.at
+M:4/4
+L:1/8
+Q:1/4=88
+%%score [ 1 2 3 4 5 6 ] 7
+V:1 clef=treble name="1. Stimme" snm="1."
+V:2 clef=treble name="2. Stimme" snm="2."
+V:3 clef=treble name="3. Stimme" snm="3."
+V:4 clef=treble name="4. Stimme" snm="4."
+V:5 clef=treble name="5. Stimme" snm="5."
+V:6 clef=bass name="Bass" snm="B."
+V:7 clef=perc name="Schlagzeug" snm="Sz."
+%%percmap F bass-drum-1
+%%percmap c acoustic-snare
+K:Eb
+V:1
+|:!mf!e2 | d2 c2 d2 B2 | c2 d2 !fermata!!breath!e2 e2 | e2 B2 B2 G2 |
+B2 A2 !fermata!!breath!G2 G2 | c2 c2 B2 d2 | e2 c2 !fermata!!breath!B2 e2 | d2 c2 B2 G2 |
+AG F2 !fermata!E2 :|
+V:2
+|:!mf!B2 | B2 A2 B2 G2 | A2 B2 !fermata!B2 !breath!B2 | c2 G2 G2 D2 |
+G2 F2 !fermata!!breath!=E2 _E2 | A2 A2 F2 B2 | B2 A2 !fermata!!breath!F2 c2 | B2 A2 G2 E2 |
+E2 D2 !fermata!B,2 :|
+V:3
+|:!mf!G2 | F2 E2 F2 D2 | E2 F2 !fermata!G2 !breath!G2 | G2 D2 E2 B,2 |
+E2 C2 !fermata!!breath!C2 B,2 | E2 F2 D2 G2 | G2 F2 !fermata!!breath!D2 G2 | G2 E2 E2 B,2 |
+C2 B,2 !fermata!G,2 :|
+V:4
+|:!mf!E2 | B,2 A,2 B,2 G,2 | A,2 B,2 !fermata!E2 !breath!E2 | C2 D2 E2 G2 |
+E2 F2 !fermata!!breath!C2 E2 | A2 F2 B2 G2 | E2 F2 !fermata!!breath!B,2 C2 | G2 A2 E2 E2 |
+A,2 B,2 !fermata!E2 :|
+V:5
+|:!mf!B,2 | B,2 A,2 B,2 B,2 | A,2 B,2 !fermata!B,2 !breath!B,2 | C2 B,2 B,2 B,2 |
+B,2 C2 !fermata!!breath!C2 B,2 | C2 C2 B,2 B,2 | B,2 C2 !fermata!!breath!B,2 C2 | B,2 C2 B,2 B,2 |
+C2 B,2 !fermata!B,2 :|
+V:6
+|:!mf!E,2 | B,2 A,2 B,2 G,2 | A,2 B,2 !fermata!E,2 !breath!E,2 | C,2 D,2 E,2 G,2 |
+E,2 F,2 !fermata!!breath!C,2 E,2 | A,2 F,2 B,2 G,2 | E,2 F,2 !fermata!!breath!B,,2 C,2 | G,2 A,2 E,2 E,2 |
+A,,2 B,,2 !fermata!E,2 :|
+V:7
+|:z2 | F2 c2 F2 c2 | F2 c2 [Fc]2 z2 | F2 c2 F2 c2 |
+F2 c2 [Fc]2 z2 | F2 c2 F2 c2 | F2 c2 [Fc]2 z2 | F2 c2 F2 c2 |
+F2 c2 [Fc]2 :|

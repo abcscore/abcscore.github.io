@@ -1,0 +1,50 @@
+{
+  "name": "abc-score",
+  "version": "0.1.0",
+  "license": "GPL-3.0-only",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -p 3000",
+    "build": "next build",
+    "postbuild": "node scripts/list-offline-files.mjs",
+    "lint": "eslint",
+    "lint:fix": "eslint --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:browser": "playwright test",
+    "typecheck": "next typegen && tsc --noEmit",
+    "deps:check": "npm outdated",
+    "licenses": "node scripts/list-licenses.mjs",
+    "audit": "npm audit --omit=dev --audit-level=high",
+    "desktop:dev": "tauri dev",
+    "desktop:build": "tauri build",
+    "desktop:web": "next build && node -e \"require('node:fs').rmSync('out/wbs',{recursive:true,force:true})\""
+  },
+  "dependencies": {
+    "@tauri-apps/api": "^2.13.0",
+    "abcjs": "^6.7.3",
+    "fflate": "^0.8.4",
+    "isomorphic-git": "^1.45.16",
+    "jspdf": "^4.2.1",
+    "next": "16.5.3",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "svg2pdf.js": "^2.10.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@tailwindcss/postcss": "^4",
+    "@tauri-apps/cli": "^2.13.1",
+    "@types/node": "^24.19.5",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.5.3",
+    "prettier": "^3.9.6",
+    "tailwindcss": "^4",
+    "typescript": "^5",
+    "vitest": "^4.1.11"
+  }
+}

@@ -1,0 +1,60 @@
+X:6
+T:Der Weihnachtsstern
+C:Arr.: Markus Pöttschacher
+S:Notenfreude Weihnachtslieder, Eigenverlag M. Pöttschacher, www.notenfreude.at
+M:4/4
+L:1/8
+Q:1/4=72
+%%score [ 1 2 3 4 5 6 ] 7
+V:1 clef=treble name="1. Stimme" snm="1."
+V:2 clef=treble name="2. Stimme" snm="2."
+V:3 clef=treble name="3. Stimme" snm="3."
+V:4 clef=treble name="4. Stimme" snm="4."
+V:5 clef=treble name="5. Stimme" snm="5."
+V:6 clef=bass name="Bass" snm="B."
+V:7 clef=perc name="Schlagzeug" snm="Sz."
+%%percmap F bass-drum-1
+%%percmap f ride-cymbal-1 x
+K:Eb
+V:1
+!mp!G3 B B4 | G3 F E4 | F2 G2 B2 G2 | F8 |
+G3 B B4 | G3 F E4 | F2 G2 F3 E | E8 |:
+!p!C3 E E4 | D2 B,2 C4 | C2 E2 D2 B,2 | C8 |
+!mp!G3 B B4 | G3 F E4 | F2 G2 F3 E | E8 :|
+"^Lento"F2 G2 F3 E | E8 |]
+V:2
+!mp!E3 G G4 | E3 D B,4 | D2 D2 D2 D2 | D8 |
+E3 G G4 | E3 B, =B,4 | E2 E2 D3 B, | B,8 |:
+!p!A,3 C C4 | B,2 G,2 A,4 | A,2 C2 B,2 G,2 | A,8 |
+!mp!E3 G G4 | E3 B, =B,4 | E2 E2 D3 B, | B,8 :|
+"^Lento"E2 E2 D3 B, | B,8 |]
+V:3
+!mp!B,3 E E4 | B,3 A, G,4 | A,2 A,2 A,2 A,2 | A,8 |
+B,3 E E4 | B,3 A, G,4 | A,2 A,2 B,3 A, | G,8 |:
+!p!A,2 A,4 A,2 | G,2 G,4 A,2 | A,2 A,4 B,2 | C2 C4 C2 |
+!mp!B,2 E4 E2 | B,2 G,4 =B,2 | C2 A,4 A,2 | G,2 G,4 G,2 :|
+"^Lento"C2 C2 B,3 A, | G,8 |]
+V:4
+!mp!E8 | E8 | B,4 B,4 | B,8 |
+E8 | E4 E4 | C4 B,4 | B,8 |:
+!p!E2 E4 E2 | E2 E4 E2 | E2 E4 E2 | E2 E4 E2 |
+!mp!E2 E4 E2 | E2 E4 D2 | C2 C4 B,2 | E2 E4 E2 :|
+"^Lento"B,8 | E8 |]
+V:5
+!mp!B,8 | B,8 | B,4 B,4 | B,8 |
+B,8 | B,4 G,4 | C4 B,4 | B,8 |:
+!p!A,2 A,4 A,2 | B,2 B,2 C4 | A,2 A,4 B,2 | C2 C4 C2 |
+!mp!B,2 B,4 B,2 | B,2 B,4 D2 | C2 C4 B,2 | B,2 B,4 B,2 :|
+"^Lento"B,8 | B,8 |]
+V:6
+!mp!E,8 | E,8 | B,,4 B,,4 | B,,8 |
+E,8 | E,4 G,4 | F,4 B,,4 | E,8 |:
+!p!A,,2 A,,4 A,,2 | A,,2 A,,4 A,,2 | A,,2 A,,4 A,,2 | A,,2 A,,4 A,,2 |
+!mp!E,2 E,4 E,2 | E,2 G,4 G,2 | F,2 B,,4 B,,2 | E,2 E,4 E,2 :|
+"^Lento"B,,8 | E,8 |]
+V:7
+[Ff]2 z6 | [Ff]2 z6 | [Ff]2 [Ff]2 [Ff]2 [Ff]2 | [Ff]4 z4 |
+[Ff]2 z6 | [Ff]2 z6 | [Ff]2 [Ff]2 [Ff]2 [Ff]2 | [Ff]4 z4 |:
+[Ff]2 [Ff]4 [Ff]2 | [Ff]2 [Ff]2 [Ff]4 | [Ff]2 [Ff]4 [Ff]2 | [Ff]2 [Ff]4 [Ff]2 |
+[Ff]2 [Ff]4 [Ff]2 | [Ff]2 [Ff]4 [Ff]2 | [Ff]2 [Ff]4 [Ff]2 | [Ff]2 [Ff]4 [Ff]2 :|
+z8 | f2 z2 f2 z2 |]

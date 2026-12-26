@@ -1,0 +1,49 @@
+#------------------------------------------------------------------------------
+# Alte Läufe löschen: einmal im Monat alle, die älter als 30 Tage sind. Von
+# Hand geht es auch, auf Wunsch nur zur Probe ("dry_run"). Releases, Tags und
+# die Seite bleiben unberührt.
+#------------------------------------------------------------------------------
+name: Alte Läufe löschen
+
+permissions:
+  actions: write
+
+on:
+  schedule:
+    # 03:00 UTC on the 1st of every month
+    - cron: "0 3 1 * *"
+  workflow_dispatch:
+    inputs:
+      retain_days:
+        description: "Läufe löschen, die älter sind als so viele Tage"
+        type: number
+        default: 30
+      dry_run:
+        description: "Nur anzeigen, nichts löschen"
+        type: boolean
+        default: false
+
+jobs:
+  delete-runs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Delete old workflow runs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RETAIN_DAYS: ${{ inputs.retain_days || 30 }}
+          DRY_RUN: ${{ inputs.dry_run || false }}
+        run: |
+          set -euo pipefail
+          cutoff=$(date -u -d "-${RETAIN_DAYS} days" +%s)
+          # Only completed runs can be deleted.
+          ids=$(gh run list --limit 1000 --json databaseId,createdAt,status \
+            --jq ".[] | select(.status == \"completed\" and (.createdAt | fromdateiso8601) < $cutoff) | .databaseId")
+          for id in $ids; do
+            if [ "$DRY_RUN" = "true" ]; then
+              echo "Would delete run $id"
+            else
+              gh run delete "$id" || echo "Could not delete run $id"
+            fi
+          done

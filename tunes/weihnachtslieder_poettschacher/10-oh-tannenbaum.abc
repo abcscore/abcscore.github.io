@@ -1,0 +1,53 @@
+X:10
+T:Oh Tannenbaum
+C:Arr.: Markus Pöttschacher
+S:Notenfreude Weihnachtslieder, Eigenverlag M. Pöttschacher, www.notenfreude.at
+M:3/4
+L:1/8
+Q:1/4=96
+%%score [ 1 2 3 4 5 6 ] 7
+V:1 clef=treble name="1. Stimme" snm="1."
+V:2 clef=treble name="2. Stimme" snm="2."
+V:3 clef=treble name="3. Stimme" snm="3."
+V:4 clef=treble name="4. Stimme" snm="4."
+V:5 clef=treble name="5. Stimme" snm="5."
+V:6 clef=bass name="Bass" snm="B."
+V:7 clef=perc name="Schlagzeug" snm="Sz."
+%%percmap F bass-drum-1
+%%percmap c acoustic-snare
+K:Eb
+V:1
+|:!mf!B,2 | E3/2E/ E3 F | G3/2G/ G3 G | (FG) A2 D2 |
+(F2 !breath!E3) !p!B | (BG) c3 B | (BA) A3 A | (AF) B3 A |
+(AG) !mf!G2 !breath!B,2 | E3/2E/ E3 F | G3/2G/ G3 G | (FG) A2 D2 |
+(F2 !fermata!E2) :|
+V:2
+|:!mf!B,2 | G,3/2G,/ G,3 B, | E3/2E/ E3 E | (C=E) F2 B,2 |
+(A,2 !breath!G,3) !p!G | (GE) A3 G | (GF) F3 F | (FD) G3 F |
+(FE) !mf!!breath!E2 B,2 | G,3/2G,/ G,3 B, | =B,3/2B,/ B,3 E | (C=E) F2 A,2 |
+(A,2 !fermata!G,2) :|
+V:3
+|:!mf!B,2 | B,3/2B,/ B,3 D | B,3/2B,/ B,3 B, | (B,C) C2 A,2 |
+B,2- B,3 E | !p!E2 E2 E2 | D2 B,C D2 | D2 D2 D2 |
+B,4 !mf!B,2 | B,3/2B,/ B,3 D | D3/2D/ D3 B, | (B,C) C2 B,2 |
+B,2- !fermata!B,2 :|
+V:4
+|:!mf!B,2 | E3/2E/ E3 B, | E3/2E/ E3 E | AG F2 B,2 |
+D2 E3 z | !p!E2 G2 E2 | B,4- B, z | B,2 D2 B,2 |
+E4 !mf!B,2 | E3/2E/ E3 F | G3/2G/ G3 E | AG F2 B,2 |
+B,2 !fermata!E2 :|
+V:5
+|:!mf!B,2 | B,3/2B,/ B,3 B, | B,3/2B,/ B,3 B, | (B,C) C2 B,2 |
+B,2- B,3 B, | !p!B,2 B,2 B,2 | B,4- B, z | B,2 B,2 B,2 |
+B,4 !mf!B,2 | B,3/2B,/ B,3 D | D3/2D/ D3 B, | (B,C) C2 B,2 |
+B,2- !fermata!B,2 :|
+V:6
+|:!mf!B,,2 | E,3/2E,/ E,3 B,, | E,3/2E,/ E,3 E, | A,G, F,2 B,,2 |
+D,2 E,3 z | !p!E,2 G,2 E,2 | B,,4- B,, z | B,,2 D,2 B,,2 |
+E,4 !mf!B,,2 | E,3/2E,/ E,3 F, | G,3/2G,/ G,3 E, | A,G, F,2 B,,2 |
+B,,2 !fermata!E,2 :|
+V:7
+|:z2 | [Fc]2 c3 z | [Fc]2 c3 z | F2 c2 c2 |
+[Fc]2 c3 z | z6 | z6 | z6 |
+z6 | [Fc]2 c3 z | [Fc]2 c3 z | F2 c2 c2 |
+[Fc]2 c2 :|

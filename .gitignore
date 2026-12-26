@@ -1,0 +1,20 @@
+# General
+*.log
+*.claude
+CLAUDE.md
+
+# website
+website/node_modules
+website/.next
+website/out
+website/build
+website/.env*.local
+website/.env
+website/.DS_Store
+website/*.log
+website/*.tsbuildinfo
+website/next-env.d.ts
+website/docs/api
+
+# other
+scratch

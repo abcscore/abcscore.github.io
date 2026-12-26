@@ -1,0 +1,40 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      // F5: Server starten und Edge öffnen; Haltepunkte gehen direkt im Code.
+      // Für Chrome unten "debugWithChrome" eintragen.
+      "name": "Starten und debuggen",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/website/node_modules/next/dist/bin/next",
+      "args": ["dev", "-p", "3000"],
+      "cwd": "${workspaceFolder}/website",
+      "console": "integratedTerminal",
+      "skipFiles": ["<node_internals>/**"],
+      "serverReadyAction": {
+        "pattern": "- Local:.+(https?://.+)",
+        "uriFormat": "%s",
+        "action": "debugWithEdge",
+        "webRoot": "${workspaceFolder}/website",
+        "killOnServerStop": true
+      }
+    },
+    {
+      "name": "Tests der offenen Datei debuggen",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/website/node_modules/vitest/vitest.mjs",
+      "args": [
+        "run",
+        "${fileBasename}",
+        "--no-file-parallelism",
+        "--test-timeout=0"
+      ],
+      "cwd": "${workspaceFolder}/website",
+      "console": "integratedTerminal",
+      "autoAttachChildProcesses": true,
+      "skipFiles": ["<node_internals>/**", "**/node_modules/**"]
+    }
+  ]
+}

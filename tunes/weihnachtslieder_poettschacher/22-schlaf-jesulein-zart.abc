@@ -1,0 +1,60 @@
+X:22
+T:Schlaf Jesulein zart
+C:Arr.: Markus Pöttschacher
+S:Notenfreude Weihnachtslieder, Eigenverlag M. Pöttschacher, www.notenfreude.at
+M:3/4
+L:1/8
+Q:1/4=92
+%%score [ 1 2 3 4 5 6 ] 7
+V:1 clef=treble name="1. Stimme" snm="1."
+V:2 clef=treble name="2. Stimme" snm="2."
+V:3 clef=treble name="3. Stimme" snm="3."
+V:4 clef=treble name="4. Stimme" snm="4."
+V:5 clef=treble name="5. Stimme" snm="5."
+V:6 clef=bass name="Bass" snm="B."
+V:7 clef=perc name="Schlagzeug" snm="Sz."
+%%percmap F bass-drum-1
+%%percmap c acoustic-snare
+K:F
+V:1
+!p!C2 | A3 F A2 | C4 C2 | A3 F A2 |
+!breath!C4 A2 | c3 B G2 | D4 G2 | c3 F A2 |
+!breath!C4 C2 || D4 D2 | E4 C2 | C3 F A2 |
+!breath!c6 | !mf!c2 A4 | d2 B3 A | G3 E c2 |
+!breath!A4 !p!c2 | G3 E c2 | F4 |]
+V:2
+!p!C2 | F3 C C2 | A,4 A,2 | F3 C C2 |
+!breath!A,4 C2 | E3 E E2 | B,4 E2 | F3 C F2 |
+!breath!A,4 A,2 || B,4 B,2 | C4 A,2 | A,3 C F2 |
+!breath!A6 | !mf!A2 F4 | B2 G3 F | E3 C E2 |
+!breath!F4 !p!E2 | E3 C E2 | C4 |]
+V:3
+!p!C2 | C3 A, A,2 | F,4 C2 | C3 A, A,2 |
+!breath!F,4 F,2 | B,3 C B,2 | G,4 C2 | A,3 A, C2 |
+!breath!F,4 F,2 || F,4 F,2 | G,4 E,2 | F,3 A, C2 |
+!breath!F6 | !mf!F2 C4 | F2 D3 D | C3 G, G,2 |
+!breath!C4 !p!G,2 | B,3 B, B,2 | A,4 |]
+V:4
+!p!C2 | F3 F F2 | F4 F2 | F3 F F2 |
+!breath!F4 F2 | C4 C2 | C4 E2 | F4 F2 |
+!breath!F4 F2 || B,4 B,2 | C4 E2 | F2 A,2 C2 |
+!breath!F6 | !mf!F2 F4 | B,4 B,2 | C2 D2 E2 |
+!breath!F4 !p!C2 | C4 C2 | F,4 |]
+V:5
+!p!C2 | C3 C C2 | C4 C2 | C3 C C2 |
+!breath!C4 C2 | C3 C C2 | C4 C2 | C3 C C2 |
+!breath!C4 C2 || B,4 B,2 | C4 C2 | C3 C C2 |
+!breath!C6 | !mf!C2 C4 | B,2 B,3 B, | C2 B,2 C2 |
+!breath!C4 !p!C2 | B,3 B, C2 | C4 |]
+V:6
+!p!C,2 | F,3 F, F,2 | F,4 F,2 | F,3 F, F,2 |
+!breath!F,4 F,2 | C,4 C,2 | C,2 D,2 E,2 | F,4 F,2 |
+!breath!F,4 F,2 || B,,2 A,,2 B,,2 | C,2 D,2 E,2 | F,2 A,,2 C,2 |
+!breath!F,6 | !mf!F,2 F,4 | B,,2 A,,2 B,,2 | C,2 D,2 E,2 |
+!breath!F,4 !p!C,2 | C,4 E,2 | F,4 |]
+V:7
+z2 | F2 c2 c2 | F2 c2 c2 | F2 c2 c2 |
+F2 c2 c2 | F2 c2 c2 | F2 c2 c2 | F2 c2 c2 |
+F2 c2 c2 || F2 c2 c2 | F2 c2 c2 | F2 c2 c2 |
+[Fc]2 z4 | [Fc]2 [Fc]4 | [Fc]2 [Fc]4 | F2 c2 c2 |
+[Fc]2 z4 | F2 c2 c2 | [Fc]2 z2 |]

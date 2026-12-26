@@ -1,0 +1,120 @@
+{
+  // Aufruf: Terminal > Task ausführen ... (oder Strg+Umschalt+B zum Starten)
+  "version": "2.0.0",
+  "options": { "cwd": "${workspaceFolder}/website" },
+  "windows": {
+    "options": {
+      "cwd": "${workspaceFolder}/website",
+      // PowerShell sperrt npm auf manchen Rechnern.
+      "shell": { "executable": "cmd.exe", "args": ["/d", "/c"] }
+    }
+  },
+  "presentation": { "panel": "dedicated", "clear": true },
+  "tasks": [
+    {
+      "label": "Starten",
+      "detail": "Entwicklungsserver auf http://localhost:3000 (Strg+Klick auf die Adresse)",
+      "icon": { "id": "play" },
+      "type": "shell",
+      "command": "npm run dev",
+      "isBackground": true,
+      "problemMatcher": [],
+      "runOptions": { "instanceLimit": 1 },
+      "group": { "kind": "build", "isDefault": true }
+    },
+    {
+      "label": "Alles prüfen (vor dem Push)",
+      "detail": "check.bat: Lint, Format, Typen, Tests, Lücken, Build, Browser-Tests - wie auf GitHub",
+      "icon": { "id": "checklist" },
+      "type": "shell",
+      "command": "..\\check.bat still",
+      "problemMatcher": [
+        "$eslint-stylish",
+        {
+          "base": "$tsc",
+          "fileLocation": ["relative", "${workspaceFolder}/website"]
+        }
+      ],
+      "group": { "kind": "test", "isDefault": true }
+    },
+    {
+      "label": "Tests",
+      "detail": "Alle Unit-Tests einmal, dauert wenige Sekunden",
+      "icon": { "id": "beaker" },
+      "type": "shell",
+      "command": "npm run test",
+      "problemMatcher": [],
+      "group": "test"
+    },
+    {
+      "label": "Tests bei jeder Änderung",
+      "detail": "Läuft weiter und testet nach jedem Speichern",
+      "icon": { "id": "eye" },
+      "type": "shell",
+      "command": "npm run test:watch",
+      "isBackground": true,
+      "problemMatcher": [],
+      "group": "test"
+    },
+    {
+      "label": "Browser-Tests",
+      "detail": "Baut die Webseite und testet sie in Chrome, Firefox und WebKit",
+      "icon": { "id": "browser" },
+      "type": "shell",
+      "command": "npm run test:browser",
+      "dependsOn": "Webseite bauen",
+      "problemMatcher": [],
+      "group": "test"
+    },
+    {
+      "label": "Code aufräumen",
+      "detail": "Formatiert alles und behebt, was ESLint selbst beheben kann",
+      "icon": { "id": "wand" },
+      "type": "shell",
+      "command": "npm run format && npm run lint:fix",
+      "problemMatcher": "$eslint-stylish"
+    },
+    {
+      "label": "Webseite bauen",
+      "detail": "Fertige Seite nach website/out",
+      "icon": { "id": "globe" },
+      "type": "shell",
+      "command": "npm run build",
+      "problemMatcher": [],
+      "group": "build"
+    },
+    {
+      "label": "Windows-Setup bauen",
+      "detail": "build-exe.bat: braucht Rust, dauert einige Minuten, öffnet danach den Ordner",
+      "icon": { "id": "package" },
+      "type": "shell",
+      "command": "..\\build-exe.bat",
+      "problemMatcher": [],
+      "group": "build"
+    },
+    {
+      "label": "Pakete installieren",
+      "detail": "npm install, nach dem Klonen oder wenn sich package.json geändert hat",
+      "icon": { "id": "cloud-download" },
+      "type": "shell",
+      "command": "npm install",
+      "problemMatcher": []
+    },
+    {
+      "label": "Veraltete Pakete anzeigen",
+      "detail": "Zeigt nur an, ändert nichts",
+      "icon": { "id": "versions" },
+      "type": "shell",
+      "command": "npm run deps:check",
+      "problemMatcher": []
+    },
+    {
+      "label": "Lizenzliste erneuern",
+      "detail": "Nach jeder Änderung an Paketen, braucht Rust",
+      "icon": { "id": "law" },
+      "type": "shell",
+      "command": "npm run licenses",
+      "problemMatcher": []
+    }
+  ]
+}

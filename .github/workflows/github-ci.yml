@@ -1,0 +1,262 @@
+#------------------------------------------------------------------------------
+# Prüfen und veröffentlichen.
+#
+# Jeder Push auf main und jeder Pull Request wird geprüft: Lint, Formatierung,
+# Typen, Tests, Build und bekannte Sicherheitslücken der Pakete ("audit").
+# Dasselbe prüft check.bat auf dem eigenen Rechner. "browser" probiert das
+# Programm in Chrome, Firefox und WebKit (Safari) aus, hält aber nichts auf.
+#
+# Veröffentlicht wird nur von main und nur eine NEUE Version: gibt es zur Nummer in
+# website/package.json (z.B. 0.1.0) noch keinen Tag (v0.1.0), dann
+#   1. baut "desktop" das Windows-Setup,
+#   2. stellt "deploy" die Seite auf GitHub Pages,
+#   3. legt "release" den Tag und das Release mit dem Setup an.
+# Gibt es den Tag schon, bleiben Seite und Release, wie sie sind.
+#
+# Der Tag entsteht zuletzt: schlägt vorher etwas fehl, versucht es der nächste
+# Push noch einmal. Tags nicht von Hand anlegen, sonst gilt die Version als
+# schon veröffentlicht.
+#
+# Einmalig im Repository einstellen:
+# Settings - Pages - Build and deployment - Source: "GitHub Actions".
+#------------------------------------------------------------------------------
+name: Prüfen und veröffentlichen
+
+permissions:
+  contents: read
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+# Nie zwei Veröffentlichungen gleichzeitig; eine laufende wird zu Ende geführt.
+concurrency:
+  # A pull request has its own group, or it would push a waiting release out.
+  group: ${{ github.event_name == 'pull_request' && github.ref || 'pages' }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      tag: ${{ steps.version.outputs.tag }}
+      is_new: ${{ steps.version.outputs.is_new }}
+    defaults:
+      run:
+        working-directory: ./website
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      # A version is new as long as the repository has no tag for it.
+      - name: Check version
+        id: version
+        run: |
+          tag="v$(node -p "require('./package.json').version")"
+          found="$(git ls-remote --tags origin "refs/tags/$tag")"
+          if [ -z "$found" ]; then is_new=true; else is_new=false; fi
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "is_new=$is_new" >> "$GITHUB_OUTPUT"
+          echo "Version $tag, new: $is_new" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          cache: "npm"
+          cache-dependency-path: website/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Check formatting
+        run: npm run format:check
+
+      - name: Type check
+        run: npm run typecheck
+
+      - name: Unit tests
+        run: npm run test
+
+      # Must run BEFORE the build: it reports the sub path the site is served
+      # from (e.g. "/ABCScore"), which the build needs.
+      - name: Configure GitHub Pages
+        id: pages
+        if: github.event_name != 'pull_request'
+        uses: actions/configure-pages@v6
+
+      - name: Build Next.js (static export)
+        run: npm run build
+        env:
+          NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+
+      - name: Upload artifact
+        if: github.ref == 'refs/heads/main' && steps.version.outputs.is_new == 'true'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: website/out
+
+  # Known vulnerabilities of the packages that end up in the program. On its own,
+  # so that a new one does not hide the results of the tests.
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: ./website
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+
+      - name: Audit packages
+        run: npm run audit
+
+  # The program in real browsers, Firefox and the engine of Safari among them.
+  # It only reports: a release does not wait for it.
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: ./website
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          cache: "npm"
+          cache-dependency-path: website/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install browsers
+        run: npx playwright install --with-deps chromium firefox webkit
+
+      - name: Build Next.js (static export)
+        run: npm run build
+
+      - name: Browser tests
+        run: npm run test:browser
+
+      - name: Upload traces
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: browser-tests
+          path: website/test-results
+          if-no-files-found: ignore
+
+  # Windows program with setup.
+  desktop:
+    needs: [build, audit]
+    if: github.ref == 'refs/heads/main' && needs.build.outputs.is_new == 'true'
+    runs-on: windows-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: ./website
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          cache: "npm"
+          cache-dependency-path: website/package-lock.json
+
+      - name: Set up Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Rust build
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: website/src-tauri
+
+      - name: Install dependencies
+        run: npm ci
+
+      # Exports the site without a sub path, compiles the shell, packs the
+      # setup.
+      - name: Build program and setup
+        run: npm run desktop:build
+
+      - name: Upload setup
+        uses: actions/upload-artifact@v7
+        with:
+          name: ABCScore-Setup
+          path: website/src-tauri/target/release/bundle/nsis/*.exe
+          if-no-files-found: error
+
+  deploy:
+    # Skipped together with "desktop" if the version is not new.
+    needs: [build, desktop]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
+
+  release:
+    needs: [build, desktop, deploy]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      # Needed to create the tag and the release.
+      contents: write
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Download setup
+        uses: actions/download-artifact@v8
+        with:
+          name: ABCScore-Setup
+          path: setup
+
+      # The notes are the section of this version in the changelog.
+      - name: Publish release
+        run: |
+          awk -v version="${TAG#v}" '
+            /^## / { inside = ($2 == version); next }
+            inside
+          ' CHANGELOG.md > notes.md
+          cat >> notes.md <<'EOF'
+
+          ---
+
+          **Windows:** Das Setup ist nicht signiert. Warnt Windows beim Start davor, klicke auf "Weitere Informationen" und dann auf "Trotzdem ausführen".
+
+          **Windows:** The setup is not signed. If Windows warns you, choose "More info" and then "Run anyway".
+          EOF
+          gh release create "$TAG" setup/*.exe \
+            --target "$GITHUB_SHA" \
+            --title "ABCScore $TAG" \
+            --notes-file notes.md
+        env:
+          TAG: ${{ needs.build.outputs.tag }}
+          GH_TOKEN: ${{ github.token }}

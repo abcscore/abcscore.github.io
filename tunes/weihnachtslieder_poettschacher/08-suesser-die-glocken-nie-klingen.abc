@@ -1,0 +1,81 @@
+X:8
+T:Süßer die Glocken nie klingen
+C:Arr.: Markus Pöttschacher
+S:Notenfreude Weihnachtslieder, Eigenverlag M. Pöttschacher, www.notenfreude.at
+M:3/4
+L:1/8
+Q:1/4=104
+%%score [ 1 2 3 4 5 6 ] 7
+V:1 clef=treble name="1. Stimme" snm="1."
+V:2 clef=treble name="2. Stimme" snm="2."
+V:3 clef=treble name="3. Stimme" snm="3."
+V:4 clef=treble name="4. Stimme" snm="4."
+V:5 clef=treble name="5. Stimme" snm="5."
+V:6 clef=bass name="Bass" snm="B."
+V:7 clef=perc name="Schlagzeug" snm="Sz."
+%%percmap F bass-drum-1
+%%percmap c acoustic-snare
+K:Eb
+V:1
+!mp!G3 G G2 | G2 F2 G2 | B6 | F6 |
+F3 F F2 | F2 E2 F2 | G6- | G6 |
+B3 B B2 | B2 G2 E2 | e6 | c6 |
+B3 c B2 | B2 A2 F2 | E6- | E6 ||
+!p!F3 F F2 | G2 G2 G2 | B3 A F2 | G6 |
+z6 | z6 | z6 | z6 |
+!mp!B3 A G2 | G2 F2 E2 | !mf!e6 | c6 |
+B3 c B2 | B2 A2 F2 | E6- | E6 |]
+V:2
+!mp!E3 E E2 | E2 D2 E2 | F4 E2 | D6 |
+D3 D D2 | D2 C2 D2 | E6- | E6 |
+G3 G G2 | G2 E2 E2 | c6 | A6 |
+G3 A G2 | G2 F2 B,2 | (B,4 C2 | B,6) ||
+!p!D3 D D2 | E2 E2 E2 | G3 F D2 | E6 |
+z6 | z6 | z6 | z6 |
+!mp!G3 F E2 | E2 D2 E2 | !mf!c6 | A6 |
+G3 A G2 | G2 F2 B,2 | (B,4 C2 | B,6) |]
+V:3
+!mp!B,3 B, B,2 | B,2 B,2 B,2 | D4 C2 | B,6 |
+B,3 B, B,2 | B,2 B,2 B,2 | B,6- | B,6 |
+E3 E E2 | E2 B,2 B,2 | E6 | E6 |
+E3 E E2 | E2 B,2 A,2 | G,4 A,2 | G,6 ||
+!p!B,3 B, B,2 | B,2 B,2 B,2 | E3 C B,2 | B,6 |
+!p!B,3 B, B,2 | B,2 B,2 B,2 | E3 (C B,2 | B,6) |
+!mp!E3 E E2 | E2 B,2 B,2 | !mf!E6 | E6 |
+E3 E E2 | E2 B,2 A,2 | (G,4 A,2 | G,6) |]
+V:4
+!mp!E6 | E6 | B,6 | B,6 |
+B,6 | B,6 | E6- | E6 |
+E6 | E6 | A,6 | A,6 |
+E6 | B,6 | E6- | E6 ||
+z6 | z6 | z6 | z6 |
+z6 | z6 | z6 | z6 |
+!mp!E6 | E6 | !mf!A,6 | A,6 |
+E6 | B,6 | E6- | E6 |]
+V:5
+!mp!B,3 B, B,2 | B,2 B,2 B,2 | B,4 C2 | B,6 |
+B,3 B, B,2 | B,2 B,2 B,2 | B,6- | B,6 |
+B,3 B, B,2 | B,2 B,2 B,2 | C6 | C6 |
+B,3 C B,2 | B,2 B,2 B,2 | B,6- | B,6 ||
+z6 | z6 | z6 | z6 |
+z6 | z6 | z6 | z6 |
+!mp!B,3 B, B,2 | B,2 B,2 B,2 | !mf!C6 | C6 |
+B,3 C B,2 | B,2 B,2 B,2 | B,6- | B,6 |]
+V:6
+!mp!E,6 | E,6 | B,,6 | B,,6 |
+B,,6 | B,,2 C,2 D,2 | E,6- | E,6 |
+E,6 | E,6 | A,,4 E,2 | A,,6 |
+E,6 | B,,6 | E,6- | E,6 ||
+z6 | z6 | z6 | z6 |
+!f!F,3 F, F,2 | G,2 G,2 G,2 | B,3 A, F,2 | G,6 |
+!mp!E,6 | E,6 | !mf!A,,4 E,2 | A,,6 |
+E,6 | B,,6 | E,4 A,,2 | E,6 |]
+V:7
+F2 c2 c2 | F2 c2 c2 | F2 c2 c2 | F2 c2 c2 |
+F2 c2 c2 | F2 c2 c2 | F2 c2 c2 | F2 c2 c2 |
+F2 c2 c2 | F2 c2 c2 | F2 c2 c2 | F2 c2 c2 |
+F2 c2 c2 | F2 c2 c2 | F2 c2 c2 | F2 c2 c2 ||
+z6 | z6 | z6 | z6 |
+z6 | z6 | z6 | z6 |
+F2 c2 c2 | F2 c2 c2 | F2 c2 c2 | F2 c2 c2 |
+F2 c2 c2 | F2 c2 c2 | F2 c2 c2 | [Fc]2 z4 |]

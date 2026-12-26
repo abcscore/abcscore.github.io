@@ -1,0 +1,36 @@
+#------------------------------------------------------------------------------
+# Einmal im Monat schlägt GitHub neuere Pakete als Pull Request vor. Kleine
+# Schritte kommen gesammelt, große (neue Hauptversion) einzeln, weil dabei
+# eher etwas bricht. Die CI prüft jeden Vorschlag, übernommen wird er von Hand.
+#------------------------------------------------------------------------------
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /website
+    schedule:
+      interval: monthly
+    groups:
+      npm:
+        patterns: ["*"]
+        update-types: [minor, patch]
+    ignore:
+      # Belongs to the Node.js version the CI runs.
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
+
+  - package-ecosystem: cargo
+    directory: /website/src-tauri
+    schedule:
+      interval: monthly
+    groups:
+      cargo:
+        patterns: ["*"]
+        update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      github-actions:
+        patterns: ["*"]
