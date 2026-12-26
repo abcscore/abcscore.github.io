@@ -13,6 +13,8 @@ const JUMP =
   "X:1\nT:Sprung\nM:4/4\nL:1/4\nQ:1/4=120\nK:C\nC4 | D4 !fine! | E4 !D.C.alfine! |]\n";
 /** A ringtone is played by the program itself, without any download. */
 const RINGTONE = "Probe:d=4,o=5,b=240:c,d,e,f,g,a,b,c6,c,d,e,f,g,a,b,c6";
+/** It takes four seconds, and a busy computer needs some more to start it. */
+const PLAYED = { timeout: 15_000 };
 
 /** Errors the page ran into; none are expected in any test. */
 let errors: string[] = [];
@@ -117,7 +119,7 @@ test("plays to the end", async ({ page }) => {
   await expect(
     page.getByRole("button", { name: "Pause", exact: true }),
   ).toBeVisible();
-  await expect(play).toBeVisible();
+  await expect(play).toBeVisible(PLAYED);
 });
 
 test("plays a tune without sounds from other sites", async ({
@@ -243,7 +245,7 @@ test("remembers how playing along went", async ({ page, browserName }) => {
   await expect(
     page.getByRole("button", { name: "Pause", exact: true }),
   ).toBeVisible();
-  await expect(play).toBeVisible();
+  await expect(play).toBeVisible(PLAYED);
   await practise.click();
   const results = page.locator("[data-practice-results] li");
   await expect(results).toHaveCount(1);
