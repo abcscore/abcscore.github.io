@@ -148,6 +148,15 @@ jobs:
       - name: Install browsers
         run: npx playwright install --with-deps chromium firefox webkit
 
+      # The runner has no sound card. Chromium plays into the void then, but in
+      # Firefox the clock of the playback never starts.
+      - name: Set up a silent sound card
+        run: |
+          sudo apt-get install -y pulseaudio
+          pulseaudio --start --exit-idle-time=-1
+          pactl load-module module-null-sink sink_name=silent
+          pactl set-default-sink silent
+
       - name: Build Next.js (static export)
         run: npm run build
 
